@@ -1,0 +1,83 @@
+# ==========================================
+# Falta de Luz em SP - Relatório de 100 Horas
+# ==========================================
+
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# ------------------------------
+# 1. Definição do cenário
+# ------------------------------
+regioes = ["Sul", "Centro", "Oeste", "Norte", "Leste"]
+percentuais_originais = [30, 1, 20, 40, 20]  # soma = 111
+total_horas = 100
+
+# Normalização dos percentuais
+soma_percentuais = sum(percentuais_originais)
+percentuais_normalizados = [
+    (p / soma_percentuais) * 100 for p in percentuais_originais
+]
+
+horas_sem_luz = [
+    (p / 100) * total_horas for p in percentuais_normalizados
+]
+
+df = pd.DataFrame({
+    "Região": regioes,
+    "Percentual (%)": percentuais_normalizados,
+    "Horas sem luz": horas_sem_luz
+})
+
+# ------------------------------
+# 2. Relatório no console
+# ------------------------------
+print("RELATÓRIO DE FALTA DE LUZ EM SÃO PAULO")
+print(f"Total de horas analisadas: {total_horas} horas\n")
+print(df.round(2))
+
+# ------------------------------
+# 3. Gráfico 1 - Horas sem luz
+# ------------------------------
+plt.figure(figsize=(6,4))
+sns.barplot(
+    x="Região",
+    y="Horas sem luz",
+    data=df,
+    palette="Reds"
+)
+plt.title("Horas sem Luz por Região - SP")
+plt.ylabel("Horas")
+plt.xlabel("Região")
+plt.tight_layout()
+plt.show()
+
+# ------------------------------
+# 4. Gráfico 2 - Percentual
+# ------------------------------
+plt.figure(figsize=(6,6))
+plt.pie(
+    df["Percentual (%)"],
+    labels=df["Região"],
+    autopct="%1.1f%%",
+    startangle=90
+)
+plt.title("Distribuição Percentual da Falta de Luz - SP")
+plt.tight_layout()
+plt.show()
+
+# ------------------------------
+# 5. Gráfico 3 - Destaque Região Norte
+# ------------------------------
+plt.figure(figsize=(6,4))
+sns.barplot(
+    x="Região",
+    y="Percentual (%)",
+    data=df,
+    palette=["gray", "gray", "gray", "darkred", "gray"]
+)
+plt.title("Impacto Percentual por Região (Destaque: Norte)")
+plt.ylabel("Percentual (%)")
+plt.xlabel("Região")
+plt.tight_layout()
+plt.show()
